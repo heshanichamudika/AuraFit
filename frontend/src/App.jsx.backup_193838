@@ -1,0 +1,47 @@
+﻿import React from "react";
+import VirtualTryOn from "./components/VirtualTryOn";
+import "./App.css";
+
+function App() {
+    const [showAnalytics, setShowAnalytics] = useState(false);
+
+    return (
+        <>
+            {showAnalytics ? (
+                <AnalyticsDashboard />
+            ) : (
+                <div className="App">
+                    {/* Your existing app content */}
+                </div>
+            )}
+            
+            {/* Add analytics toggle button somewhere in your UI */}
+            <button 
+                onClick={() => setShowAnalytics(!showAnalytics)}
+                style={{
+                    position: 'fixed',
+                    bottom: '20px',
+                    right: '20px',
+                    padding: '10px 15px',
+                    background: '#6c757d',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '50px',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+                    zIndex: 1000
+                }}
+            >
+                {showAnalytics ? '← Back to App' : '📊 Analytics'}
+            </button>
+        </>
+    );
+    return (
+        <div className="App">
+            <VirtualTryOn />
+        </div>
+    );
+}
+
+export default App;
+
